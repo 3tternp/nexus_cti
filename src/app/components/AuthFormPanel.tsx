@@ -166,7 +166,7 @@ export default function AuthFormPanel() {
               <p className="text-sm text-muted-foreground">Access your threat intelligence workspace</p>
             </div>
 
-            <form onSubmit={loginForm.handleSubmit(onLoginSubmit)} className="space-y-4">
+            <form onSubmit={loginForm.handleSubmit(onLoginSubmit)} className="space-y-4" suppressHydrationWarning>
               <div>
                 <label htmlFor="login-email" className="block text-sm font-medium text-foreground mb-1.5">
                   Work Email
@@ -196,7 +196,7 @@ export default function AuthFormPanel() {
                     Forgot password?
                   </button>
                 </div>
-                <div className="relative">
+                <div className="relative" suppressHydrationWarning>
                   <input
                     id="login-password"
                     type={showPassword ? 'text' : 'password'}
