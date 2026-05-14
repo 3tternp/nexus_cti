@@ -36,7 +36,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { id: 'nav-dashboard', label: 'Dashboard', href: '/threat-intelligence-dashboard', icon: LayoutDashboard, group: 'core' },
   { id: 'nav-ioc', label: 'IOC Explorer', href: '/ioc-explorer', icon: Search, badge: 47, group: 'core' },
-  { id: 'nav-actors', label: 'Threat Actors', href: '/threat-intelligence-dashboard', icon: Users, badge: 3, group: 'core' },
+  { id: 'nav-actors', label: 'Threat Actors', href: '/actor-intelligence', icon: Users, badge: 3, group: 'core' },
   { id: 'nav-campaigns', label: 'Campaigns', href: '/threat-intelligence-dashboard', icon: Crosshair, group: 'core' },
   { id: 'nav-feeds', label: 'Feed Manager', href: '/threat-intelligence-dashboard', icon: Radio, badge: 2, group: 'intel' },
   { id: 'nav-hunt', label: 'Threat Hunting', href: '/threat-intelligence-dashboard', icon: Activity, group: 'intel' },
