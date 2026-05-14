@@ -308,7 +308,7 @@ export default function AuthFormPanel() {
               <p className="text-sm text-muted-foreground">Your admin will approve and provision your workspace</p>
             </div>
 
-            <form onSubmit={signupForm.handleSubmit(onSignupSubmit)} className="space-y-4">
+            <form onSubmit={signupForm.handleSubmit(onSignupSubmit)} className="space-y-4" suppressHydrationWarning>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="signup-name" className="block text-sm font-medium text-foreground mb-1.5">
@@ -387,7 +387,7 @@ export default function AuthFormPanel() {
                   Password
                 </label>
                 <p className="text-xs text-muted-foreground mb-1.5">Min 12 chars, include uppercase, number, and special character</p>
-                <div className="relative">
+                <div className="relative" suppressHydrationWarning>
                   <input
                     id="signup-password"
                     type={showPassword ? 'text' : 'password'}
@@ -420,7 +420,7 @@ export default function AuthFormPanel() {
                 <label htmlFor="signup-confirm" className="block text-sm font-medium text-foreground mb-1.5">
                   Confirm Password
                 </label>
-                <div className="relative">
+                <div className="relative" suppressHydrationWarning>
                   <input
                     id="signup-confirm"
                     type={showConfirmPassword ? 'text' : 'password'}
