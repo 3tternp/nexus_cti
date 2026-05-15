@@ -8,7 +8,7 @@ const features = [
   { id: 'feat-ingest', icon: Zap, label: 'Multi-source IOC Ingestion', desc: '12+ threat feeds — OTX, ThreatFox, CISA KEV, VirusTotal' },
   { id: 'feat-decay', icon: Activity, label: 'Automated IOC Decay Engine', desc: 'Exponential decay scoring with configurable half-life per type' },
   { id: 'feat-taxii', icon: Globe, label: 'TAXII 2.1 / STIX 2.1 Native', desc: 'Standards-compliant dissemination to SIEM, SOAR, and MISP' },
-  { id: 'feat-rbac', icon: Lock, label: 'RBAC + Multi-tenant Workspaces', desc: 'TLP enforcement, API key ACL, TOTP 2FA for all users' },
+  { id: 'feat-rbac', icon: Lock, label: 'RBAC + Multi-tenant Workspaces', desc: 'TLP enforcement and API key access controls' },
 ];
 
 export default function AuthBrandPanel() {

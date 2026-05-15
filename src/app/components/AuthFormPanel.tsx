@@ -3,9 +3,9 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
-import { Eye, EyeOff, Loader2, Shield, Copy, Check, ArrowRight, ChevronLeft } from 'lucide-react';
+import { Eye, EyeOff, Loader2, Copy, Check, ArrowRight, ChevronLeft } from 'lucide-react';
 
-type AuthMode = 'login' | 'signup' | 'totp';
+type AuthMode = 'login' | 'signup';
 
 interface LoginFormData {
   email: string;
@@ -41,8 +41,6 @@ export default function AuthFormPanel() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [copiedField, setCopiedField] = useState<string | null>(null);
-  const [totpValue, setTotpValue] = useState('');
-  const [totpError, setTotpError] = useState('');
   const router = useRouter();
 
   const loginForm = useForm<LoginFormData>({ defaultValues: { email: '', password: '', remember: false } });
@@ -68,8 +66,8 @@ export default function AuthFormPanel() {
     setIsLoading(true);
     // Backend integration point: POST /api/auth/login { email, password }
     await new Promise(r => setTimeout(r, 1200));
-    setIsLoading(false);
-    setMode('totp');
+    router.push('/threat-intelligence-dashboard');
+    setTimeout(() => setIsLoading(false), 2000);
   };
 
   const onSignupSubmit = async (data: SignupFormData) => {
@@ -80,83 +78,13 @@ export default function AuthFormPanel() {
     setIsLoading(true);
     // Backend integration point: POST /api/auth/register
     await new Promise(r => setTimeout(r, 1400));
-    setIsLoading(false);
-    setMode('totp');
-  };
-
-  const handleTotpSubmit = async () => {
-    if (totpValue.length !== 6) {
-      setTotpError('Enter the 6-digit code from your authenticator app');
-      return;
-    }
-    setIsLoading(true);
-    // Backend integration point: POST /api/auth/totp/verify { token: totpValue }
-    await new Promise(r => setTimeout(r, 1000));
-    setIsLoading(false);
     router.push('/threat-intelligence-dashboard');
+    setTimeout(() => setIsLoading(false), 2000);
   };
 
   return (
     <div className="flex-1 flex flex-col justify-center items-center p-8 lg:p-12 overflow-y-auto">
       <div className="w-full max-w-md">
-
-        {/* Mode: TOTP */}
-        {mode === 'totp' && (
-          <div className="fade-in space-y-6">
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center">
-                <Shield size={18} className="text-primary" />
-              </div>
-              <div>
-                <h2 className="text-lg font-semibold text-foreground">Two-Factor Authentication</h2>
-                <p className="text-xs text-muted-foreground">Enter your TOTP code to continue</p>
-              </div>
-            </div>
-
-            <div className="p-4 rounded-lg bg-primary/5 border border-primary/15">
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Open your authenticator app (Google Authenticator, Authy, or 1Password) and enter the 6-digit code for <span className="text-primary font-mono-data">nexus-cti.io</span>.
-              </p>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-1.5">
-                Authentication Code
-              </label>
-              <input
-                type="text"
-                inputMode="numeric"
-                maxLength={6}
-                value={totpValue}
-                onChange={(e) => { setTotpValue(e.target.value.replace(/\D/g, '')); setTotpError(''); }}
-                placeholder="000000"
-                className="w-full px-4 py-3 bg-input border border-border rounded-md text-foreground text-center text-2xl font-mono-data tracking-widest placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all"
-                aria-label="TOTP authentication code"
-              />
-              {totpError && <p className="mt-1.5 text-xs text-danger">{totpError}</p>}
-              <p className="mt-2 text-xs text-muted-foreground">Code refreshes every 30 seconds</p>
-            </div>
-
-            <button
-              onClick={handleTotpSubmit}
-              disabled={isLoading}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-md bg-primary text-primary-foreground font-semibold text-sm transition-all duration-150 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed hover:bg-primary/90"
-            >
-              {isLoading ? (
-                <><Loader2 size={16} className="animate-spin" /> Verifying...</>
-              ) : (
-                <><span>Verify & Sign In</span><ArrowRight size={16} /></>
-              )}
-            </button>
-
-            <button
-              onClick={() => setMode('login')}
-              className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors mx-auto"
-            >
-              <ChevronLeft size={12} /> Back to sign in
-            </button>
-          </div>
-        )}
 
         {/* Mode: LOGIN */}
         {mode === 'login' && (
@@ -230,7 +158,7 @@ export default function AuthFormPanel() {
                   className="w-4 h-4 rounded border-border bg-input text-primary focus:ring-ring"
                 />
                 <label htmlFor="remember" className="text-sm text-muted-foreground cursor-pointer">
-                  Remember this device for 30 days
+                  Keep me signed in for 30 days
                 </label>
               </div>
 

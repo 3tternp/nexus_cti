@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import AppLogo from '@/components/ui/AppLogo';
 import {
   LayoutDashboard,
@@ -36,15 +35,15 @@ interface NavItem {
 const navItems: NavItem[] = [
   { id: 'nav-dashboard', label: 'Dashboard', href: '/threat-intelligence-dashboard', icon: LayoutDashboard, group: 'core' },
   { id: 'nav-ioc', label: 'IOC Explorer', href: '/ioc-explorer', icon: Search, badge: 47, group: 'core' },
-  { id: 'nav-actors', label: 'Threat Actors', href: '/threat-intelligence-dashboard', icon: Users, badge: 3, group: 'core' },
-  { id: 'nav-campaigns', label: 'Campaigns', href: '/threat-intelligence-dashboard', icon: Crosshair, group: 'core' },
-  { id: 'nav-feeds', label: 'Feed Manager', href: '/threat-intelligence-dashboard', icon: Radio, badge: 2, group: 'intel' },
-  { id: 'nav-hunt', label: 'Threat Hunting', href: '/threat-intelligence-dashboard', icon: Activity, group: 'intel' },
-  { id: 'nav-reports', label: 'Reports', href: '/threat-intelligence-dashboard', icon: FileText, group: 'intel' },
-  { id: 'nav-dissem', label: 'Dissemination', href: '/threat-intelligence-dashboard', icon: Share2, group: 'intel' },
-  { id: 'nav-alerts', label: 'Alerts', href: '/threat-intelligence-dashboard', icon: Bell, badge: 12, group: 'ops' },
-  { id: 'nav-apikeys', label: 'API Keys', href: '/threat-intelligence-dashboard', icon: Key, group: 'ops' },
-  { id: 'nav-settings', label: 'Settings', href: '/threat-intelligence-dashboard', icon: Settings, group: 'ops' },
+  { id: 'nav-actors', label: 'Threat Actors', href: '/threat-actors', icon: Users, badge: 3, group: 'core' },
+  { id: 'nav-campaigns', label: 'Campaigns', href: '/campaigns', icon: Crosshair, group: 'core' },
+  { id: 'nav-feeds', label: 'Feed Manager', href: '/feed-manager', icon: Radio, badge: 2, group: 'intel' },
+  { id: 'nav-hunt', label: 'Threat Hunting', href: '/threat-hunting', icon: Activity, group: 'intel' },
+  { id: 'nav-reports', label: 'Reports', href: '/reports', icon: FileText, group: 'intel' },
+  { id: 'nav-dissem', label: 'Dissemination', href: '/dissemination', icon: Share2, group: 'intel' },
+  { id: 'nav-alerts', label: 'Alerts', href: '/coming-soon?feature=Alerts', icon: Bell, badge: 12, group: 'ops' },
+  { id: 'nav-apikeys', label: 'API Keys', href: '/coming-soon?feature=API%20Keys', icon: Key, group: 'ops' },
+  { id: 'nav-settings', label: 'Settings', href: '/coming-soon?feature=Settings', icon: Settings, group: 'ops' },
 ];
 
 const groupLabels: Record<string, string> = {
@@ -56,6 +55,8 @@ const groupLabels: Record<string, string> = {
 export default function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const currentFeature = searchParams.get('feature');
 
   const groups = ['core', 'intel', 'ops'];
 
@@ -101,13 +102,19 @@ export default function Sidebar() {
               <ul className="space-y-0.5">
                 {items.map((item) => {
                   const Icon = item.icon;
-                  const isActive = pathname === item.href || (item.href === '/threat-intelligence-dashboard' && pathname === '/threat-intelligence-dashboard') || (item.href === '/ioc-explorer' && pathname === '/ioc-explorer');
-                  const isExactActive = pathname === item.href;
+                  const itemPath = item.href.split('?')[0];
+                  const hrefQuery = item.href.includes('?') ? item.href.split('?')[1] : '';
+                  const itemFeature = new URLSearchParams(hrefQuery).get('feature');
+                  const isExactActive = pathname === itemPath && (itemPath !== '/coming-soon' || itemFeature === currentFeature);
 
                   return (
                     <li key={item.id}>
-                      <Link
+                      <a
                         href={item.href}
+                        onClick={(e) => {
+                          const isSamePage = pathname === itemPath && (itemPath !== '/coming-soon' || itemFeature === currentFeature);
+                          if (isSamePage) e.preventDefault();
+                        }}
                         className={`group relative flex items-center gap-3 px-2 py-2 rounded-md text-sm transition-all duration-150 ${
                           isExactActive
                             ? 'bg-primary/10 text-primary' :'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -135,7 +142,7 @@ export default function Sidebar() {
                             )}
                           </div>
                         )}
-                      </Link>
+                      </a>
                     </li>
                   );
                 })}
