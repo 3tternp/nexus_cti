@@ -1,11 +1,17 @@
 import React from 'react';
+import Link from 'next/link';
 import { TrendingUp, Database } from 'lucide-react';
 
 export default function ActiveIOCsCard() {
   return (
-    <div className="card-elevated-hover p-5 h-full min-h-[130px] flex flex-col justify-between">
+    <Link
+      href="/ioc-explorer?decayState=ACTIVE"
+      className="card-elevated-hover p-5 h-full min-h-[130px] flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-ring"
+    >
       <div className="flex items-center justify-between mb-2">
-        <p className="text-xs font-medium text-muted-foreground uppercase tracking-widest">Active IOCs</p>
+        <p className="text-xs font-medium text-muted-foreground uppercase tracking-widest">
+          Active IOCs
+        </p>
         <div className="w-8 h-8 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center">
           <Database size={14} className="text-primary" />
         </div>
@@ -18,6 +24,6 @@ export default function ActiveIOCsCard() {
         </div>
       </div>
       <p className="text-2xs text-muted-foreground mt-2">Non-expired · Non-archived</p>
-    </div>
+    </Link>
   );
 }

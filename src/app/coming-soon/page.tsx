@@ -1,8 +1,13 @@
 import React from 'react';
 import AppLayout from '@/components/AppLayout';
 
-export default function ComingSoonPage({ searchParams }: { searchParams?: Record<string, string | string[] | undefined> }) {
-  const featureParam = searchParams?.feature;
+export default async function ComingSoonPage({
+  searchParams,
+}: {
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const featureParam = params?.feature;
   const feature = Array.isArray(featureParam) ? featureParam[0] : featureParam;
 
   return (

@@ -1,11 +1,17 @@
 import React from 'react';
+import Link from 'next/link';
 import { Zap, TrendingDown } from 'lucide-react';
 
 export default function IngestRateCard() {
   return (
-    <div className="card-elevated-hover p-5 h-full min-h-[130px] flex flex-col justify-between">
+    <Link
+      href="/feed-manager"
+      className="card-elevated-hover p-5 h-full min-h-[130px] flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-ring"
+    >
       <div className="flex items-center justify-between mb-2">
-        <p className="text-xs font-medium text-muted-foreground uppercase tracking-widest">Ingest Rate</p>
+        <p className="text-xs font-medium text-muted-foreground uppercase tracking-widest">
+          Ingest Rate
+        </p>
         <div className="w-8 h-8 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center">
           <Zap size={14} className="text-primary" />
         </div>
@@ -18,6 +24,6 @@ export default function IngestRateCard() {
         </div>
       </div>
       <p className="text-2xs text-muted-foreground mt-2">New IOCs ingested · Last 24h</p>
-    </div>
+    </Link>
   );
 }

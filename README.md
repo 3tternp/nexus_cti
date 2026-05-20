@@ -4,11 +4,12 @@ Unified Cyber Threat Intelligence application built with Next.js 15, React 19, T
 
 ## Features
 
-- Threat Intelligence Dashboard
-- IOC Explorer
-- Threat Actors
+- Threat Intelligence Dashboard with clickable metric cards, charts, feed rows, alerts, CVEs, decay states, and actor panels
+- IOC Explorer with filtering, detail pivots, related IOC navigation, STIX export, refresh, and manual IOC creation
+- Threat Actors with active actor drill-downs, sector/region targeting, related IOCs, and campaign context
 - Campaigns
-- Feed Manager (ingestion sources + health)
+- Feed Manager (open-source IOC feed sources, health, run-now actions, and 5-minute automatic refresh)
+- Alerts queue with 12 triageable alerts, status filtering, and detail review
 - Threat Hunting (run hunts + triage results)
 - Dissemination (connectors + delivery queue)
 - Reports (create + view report library)
@@ -50,9 +51,24 @@ The current auth screen uses demo credentials and a simulated login/register flo
 - `/threat-actors`
 - `/campaigns`
 - `/feed-manager`
+- `/alerts`
 - `/threat-hunting`
 - `/dissemination`
 - `/reports`
+
+## Recent Updates
+
+- Dashboard data is now functional and clickable across metrics, charts, feed health, alerts, CVEs, decay states, and threat actors.
+- Feed Manager includes additional open-source IOC feeds such as URLhaus, Feodo Tracker, SSLBL, PhishTank, OpenPhish, and Emerging Threats.
+- Enabled feeds automatically refresh every 5 minutes in the Feed Manager UI.
+- IOC Explorer now supports adding manual IOCs, refreshing active indicators, exporting a STIX-style bundle, filtering by dashboard links, and pivoting/enriching IOC details.
+- Threat actor records now share a common catalog with targeted sectors, targeted regions, related IOCs, and active campaign counts.
+- Alerts now have a dedicated `/alerts` page instead of routing to Coming Soon.
+
+## Documentation
+
+- Changelog: [CHANGELOG.md](./CHANGELOG.md)
+- Wiki guide: [docs/wiki/NEXUS-CTI-Wiki.md](./docs/wiki/NEXUS-CTI-Wiki.md)
 
 ## Scripts
 

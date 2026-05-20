@@ -1,7 +1,21 @@
 // IOC Worker — Core Types
 
 export type IOCType =
-  | 'IPv4' |'IPv6' |'Domain' |'URL' |'MD5' |'SHA1' |'SHA256' |'SSDEEP' |'Email' |'ASN' |'CVE' |'YARA' |'Sigma' |'JA3' |'JARM';
+  | 'IPv4'
+  | 'IPv6'
+  | 'Domain'
+  | 'URL'
+  | 'MD5'
+  | 'SHA1'
+  | 'SHA256'
+  | 'SSDEEP'
+  | 'Email'
+  | 'ASN'
+  | 'CVE'
+  | 'YARA'
+  | 'Sigma'
+  | 'JA3'
+  | 'JARM';
 
 export type TLPLevel = 'WHITE' | 'GREEN' | 'AMBER' | 'RED';
 export type DecayState = 'ACTIVE' | 'AGING' | 'EXPIRED' | 'ARCHIVED';
@@ -17,7 +31,7 @@ export interface FeedSource {
   /** Weight used in confidence scoring (0–1) */
   sourceWeight: number;
   tlp: TLPLevel;
-  /** Cron expression, e.g. `"0 */6 * * *"` */
+  // Cron expression, e.g. "0 every-6-hours".
   cronSchedule: string;
   enabled: boolean;
   apiKeyEnvVar?: string; // env var name holding the API key

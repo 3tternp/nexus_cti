@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { TrendingDown, AlertTriangle } from 'lucide-react';
 
@@ -8,14 +9,21 @@ const OrgRiskRadialChart = dynamic(() => import('./OrgRiskRadialChart'), { ssr: 
 
 export default function OrgRiskScoreCard() {
   return (
-    <div className="card-elevated h-full min-h-[280px] p-5 flex flex-col glow-red relative overflow-hidden border-danger/20">
+    <Link
+      href="/alerts?status=unreviewed"
+      className="card-elevated h-full min-h-[280px] p-5 flex flex-col glow-red relative overflow-hidden border-danger/20 focus:outline-none focus:ring-2 focus:ring-ring"
+    >
       {/* Alert tint */}
       <div className="absolute inset-0 bg-danger/3 pointer-events-none" />
       <div className="relative z-10 flex flex-col h-full">
         <div className="flex items-start justify-between mb-3">
           <div>
-            <p className="text-xs font-medium text-muted-foreground uppercase tracking-widest">Org Risk Score</p>
-            <p className="text-xs text-muted-foreground mt-0.5">North Star Metric · Asset-correlated</p>
+            <p className="text-xs font-medium text-muted-foreground uppercase tracking-widest">
+              Org Risk Score
+            </p>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              North Star Metric · Asset-correlated
+            </p>
           </div>
           <div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-danger/10 border border-danger/20">
             <AlertTriangle size={11} className="text-danger" />
@@ -46,6 +54,6 @@ export default function OrgRiskScoreCard() {
           <span className="text-2xs text-muted-foreground ml-auto">3 IOCs matched assets</span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }

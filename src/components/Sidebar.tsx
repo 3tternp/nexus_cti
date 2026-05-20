@@ -22,7 +22,6 @@ import {
 } from 'lucide-react';
 import Icon from '@/components/ui/AppIcon';
 
-
 interface NavItem {
   id: string;
   label: string;
@@ -33,17 +32,68 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { id: 'nav-dashboard', label: 'Dashboard', href: '/threat-intelligence-dashboard', icon: LayoutDashboard, group: 'core' },
-  { id: 'nav-ioc', label: 'IOC Explorer', href: '/ioc-explorer', icon: Search, badge: 47, group: 'core' },
-  { id: 'nav-actors', label: 'Threat Actors', href: '/threat-actors', icon: Users, badge: 3, group: 'core' },
+  {
+    id: 'nav-dashboard',
+    label: 'Dashboard',
+    href: '/threat-intelligence-dashboard',
+    icon: LayoutDashboard,
+    group: 'core',
+  },
+  {
+    id: 'nav-ioc',
+    label: 'IOC Explorer',
+    href: '/ioc-explorer',
+    icon: Search,
+    badge: 47,
+    group: 'core',
+  },
+  {
+    id: 'nav-actors',
+    label: 'Threat Actors',
+    href: '/threat-actors',
+    icon: Users,
+    badge: 3,
+    group: 'core',
+  },
   { id: 'nav-campaigns', label: 'Campaigns', href: '/campaigns', icon: Crosshair, group: 'core' },
-  { id: 'nav-feeds', label: 'Feed Manager', href: '/feed-manager', icon: Radio, badge: 2, group: 'intel' },
-  { id: 'nav-hunt', label: 'Threat Hunting', href: '/threat-hunting', icon: Activity, group: 'intel' },
+  {
+    id: 'nav-feeds',
+    label: 'Feed Manager',
+    href: '/feed-manager',
+    icon: Radio,
+    badge: 2,
+    group: 'intel',
+  },
+  {
+    id: 'nav-hunt',
+    label: 'Threat Hunting',
+    href: '/threat-hunting',
+    icon: Activity,
+    group: 'intel',
+  },
   { id: 'nav-reports', label: 'Reports', href: '/reports', icon: FileText, group: 'intel' },
-  { id: 'nav-dissem', label: 'Dissemination', href: '/dissemination', icon: Share2, group: 'intel' },
-  { id: 'nav-alerts', label: 'Alerts', href: '/coming-soon?feature=Alerts', icon: Bell, badge: 12, group: 'ops' },
-  { id: 'nav-apikeys', label: 'API Keys', href: '/coming-soon?feature=API%20Keys', icon: Key, group: 'ops' },
-  { id: 'nav-settings', label: 'Settings', href: '/coming-soon?feature=Settings', icon: Settings, group: 'ops' },
+  {
+    id: 'nav-dissem',
+    label: 'Dissemination',
+    href: '/dissemination',
+    icon: Share2,
+    group: 'intel',
+  },
+  { id: 'nav-alerts', label: 'Alerts', href: '/alerts', icon: Bell, badge: 12, group: 'ops' },
+  {
+    id: 'nav-apikeys',
+    label: 'API Keys',
+    href: '/coming-soon?feature=API%20Keys',
+    icon: Key,
+    group: 'ops',
+  },
+  {
+    id: 'nav-settings',
+    label: 'Settings',
+    href: '/coming-soon?feature=Settings',
+    icon: Settings,
+    group: 'ops',
+  },
 ];
 
 const groupLabels: Record<string, string> = {
@@ -67,11 +117,15 @@ export default function Sidebar() {
       }`}
     >
       {/* Logo */}
-      <div className={`flex items-center h-16 border-b border-border flex-shrink-0 ${collapsed ? 'justify-center px-0' : 'px-4 gap-3'}`}>
+      <div
+        className={`flex items-center h-16 border-b border-border flex-shrink-0 ${collapsed ? 'justify-center px-0' : 'px-4 gap-3'}`}
+      >
         <AppLogo size={32} />
         {!collapsed && (
           <div className="flex flex-col min-w-0">
-            <span className="font-semibold text-sm text-foreground tracking-tight truncate">NEXUS-CTI</span>
+            <span className="font-semibold text-sm text-foreground tracking-tight truncate">
+              NEXUS-CTI
+            </span>
             <span className="text-2xs text-muted-foreground truncate">Threat Intelligence</span>
           </div>
         )}
@@ -105,19 +159,24 @@ export default function Sidebar() {
                   const itemPath = item.href.split('?')[0];
                   const hrefQuery = item.href.includes('?') ? item.href.split('?')[1] : '';
                   const itemFeature = new URLSearchParams(hrefQuery).get('feature');
-                  const isExactActive = pathname === itemPath && (itemPath !== '/coming-soon' || itemFeature === currentFeature);
+                  const isExactActive =
+                    pathname === itemPath &&
+                    (itemPath !== '/coming-soon' || itemFeature === currentFeature);
 
                   return (
                     <li key={item.id}>
                       <a
                         href={item.href}
                         onClick={(e) => {
-                          const isSamePage = pathname === itemPath && (itemPath !== '/coming-soon' || itemFeature === currentFeature);
+                          const isSamePage =
+                            pathname === itemPath &&
+                            (itemPath !== '/coming-soon' || itemFeature === currentFeature);
                           if (isSamePage) e.preventDefault();
                         }}
                         className={`group relative flex items-center gap-3 px-2 py-2 rounded-md text-sm transition-all duration-150 ${
                           isExactActive
-                            ? 'bg-primary/10 text-primary' :'text-muted-foreground hover:bg-muted hover:text-foreground'
+                            ? 'bg-primary/10 text-primary'
+                            : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                         }`}
                       >
                         <Icon size={16} className="flex-shrink-0" />
@@ -125,9 +184,13 @@ export default function Sidebar() {
                           <>
                             <span className="flex-1 truncate font-medium">{item.label}</span>
                             {item.badge !== undefined && (
-                              <span className={`text-2xs font-semibold px-1.5 py-0.5 rounded-full ${
-                                isExactActive ? 'bg-primary/20 text-primary' : 'bg-muted text-muted-foreground'
-                              }`}>
+                              <span
+                                className={`text-2xs font-semibold px-1.5 py-0.5 rounded-full ${
+                                  isExactActive
+                                    ? 'bg-primary/20 text-primary'
+                                    : 'bg-muted text-muted-foreground'
+                                }`}
+                              >
                                 {item.badge}
                               </span>
                             )}
@@ -138,7 +201,9 @@ export default function Sidebar() {
                           <div className="absolute left-full ml-2 px-2 py-1 bg-card border border-border rounded text-xs text-foreground whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none z-50">
                             {item.label}
                             {item.badge !== undefined && (
-                              <span className="ml-1.5 text-primary font-semibold">{item.badge}</span>
+                              <span className="ml-1.5 text-primary font-semibold">
+                                {item.badge}
+                              </span>
                             )}
                           </div>
                         )}
@@ -154,7 +219,9 @@ export default function Sidebar() {
 
       {/* Bottom user area */}
       <div className="border-t border-border p-2 flex-shrink-0">
-        <div className={`flex items-center gap-2 px-2 py-2 rounded-md hover:bg-muted transition-colors cursor-pointer ${collapsed ? 'justify-center' : ''}`}>
+        <div
+          className={`flex items-center gap-2 px-2 py-2 rounded-md hover:bg-muted transition-colors cursor-pointer ${collapsed ? 'justify-center' : ''}`}
+        >
           <div className="w-7 h-7 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center flex-shrink-0">
             <span className="text-xs font-semibold text-primary">MR</span>
           </div>
@@ -164,9 +231,7 @@ export default function Sidebar() {
               <p className="text-2xs text-muted-foreground truncate">SOC Analyst II</p>
             </div>
           )}
-          {!collapsed && (
-            <LogOut size={14} className="text-muted-foreground flex-shrink-0" />
-          )}
+          {!collapsed && <LogOut size={14} className="text-muted-foreground flex-shrink-0" />}
         </div>
       </div>
 
