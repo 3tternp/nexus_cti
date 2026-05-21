@@ -1,0 +1,118 @@
+// IOC Worker — Feed Source Configuration Registry
+
+export const FEED_SOURCES = [
+  {
+    id: 'otx',
+    name: 'AlienVault OTX',
+    url: 'https://otx.alienvault.com/api/v1/indicators/export',
+    format: 'json',
+    sourceWeight: 0.85,
+    tlp: 'GREEN',
+    cronSchedule: '0 */6 * * *',
+    enabled: true,
+    apiKeyEnvVar: 'OTX_API_KEY',
+    headers: { 'X-OTX-API-KEY': '' },
+  },
+  {
+    id: 'threatfox',
+    name: 'ThreatFox',
+    url: 'https://threatfox-api.abuse.ch/api/v1/',
+    format: 'json',
+    sourceWeight: 0.9,
+    tlp: 'GREEN',
+    cronSchedule: '30 */4 * * *',
+    enabled: true,
+  },
+  {
+    id: 'urlhaus',
+    name: 'URLhaus',
+    url: 'https://urlhaus-api.abuse.ch/v1/urls/recent/',
+    format: 'json',
+    sourceWeight: 0.8,
+    tlp: 'GREEN',
+    cronSchedule: '0 */2 * * *',
+    enabled: true,
+  },
+  {
+    id: 'malwarebazaar',
+    name: 'MalwareBazaar',
+    url: 'https://mb-api.abuse.ch/api/v1/',
+    format: 'json',
+    sourceWeight: 0.9,
+    tlp: 'GREEN',
+    cronSchedule: '15 */3 * * *',
+    enabled: true,
+  },
+  {
+    id: 'feodo',
+    name: 'Feodo Tracker',
+    url: 'https://feodotracker.abuse.ch/downloads/ipblocklist.json',
+    format: 'json',
+    sourceWeight: 0.85,
+    tlp: 'GREEN',
+    cronSchedule: '0 */4 * * *',
+    enabled: true,
+  },
+  {
+    id: 'phishtank',
+    name: 'PhishTank',
+    url: 'https://data.phishtank.com/data/online-valid.json',
+    format: 'json',
+    sourceWeight: 0.75,
+    tlp: 'GREEN',
+    cronSchedule: '0 */6 * * *',
+    enabled: true,
+  },
+  {
+    id: 'abuseipdb',
+    name: 'AbuseIPDB',
+    url: 'https://api.abuseipdb.com/api/v2/blacklist',
+    format: 'json',
+    sourceWeight: 0.7,
+    tlp: 'GREEN',
+    cronSchedule: '0 */12 * * *',
+    enabled: true,
+    apiKeyEnvVar: 'ABUSEIPDB_API_KEY',
+    headers: { Key: '' },
+  },
+  {
+    id: 'cisa_kev',
+    name: 'CISA KEV',
+    url: 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json',
+    format: 'json',
+    sourceWeight: 1.0,
+    tlp: 'WHITE',
+    cronSchedule: '0 8 * * *',
+    enabled: true,
+  },
+  {
+    id: 'emerging_threats',
+    name: 'Emerging Threats',
+    url: 'https://rules.emergingthreats.net/blockrules/compromised-ips.txt',
+    format: 'txt',
+    sourceWeight: 0.75,
+    tlp: 'GREEN',
+    cronSchedule: '0 */8 * * *',
+    enabled: true,
+  },
+  {
+    id: 'virustotal',
+    name: 'VirusTotal',
+    url: 'https://www.virustotal.com/api/v3/feeds/files',
+    format: 'json',
+    sourceWeight: 0.95,
+    tlp: 'AMBER',
+    cronSchedule: '0 */6 * * *',
+    enabled: false,
+    apiKeyEnvVar: 'VIRUSTOTAL_API_KEY',
+    headers: { 'x-apikey': '' },
+  },
+];
+
+export function getFeedSourceById(id) {
+  return FEED_SOURCES.find((s) => s.id === id);
+}
+
+export function getEnabledFeedSources() {
+  return FEED_SOURCES.filter((s) => s.enabled);
+}
