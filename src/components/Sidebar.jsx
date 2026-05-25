@@ -20,6 +20,7 @@ import {
   Activity,
   LogOut,
   Key,
+  Eye,
 } from 'lucide-react';
 
 const navItems = [
@@ -47,6 +48,14 @@ const navItems = [
     group: 'core',
   },
   { id: 'nav-campaigns', label: 'Campaigns', href: '/campaigns', icon: Crosshair, group: 'core' },
+  {
+    id: 'nav-darkweb',
+    label: 'Dark Web Monitor',
+    href: '/darkweb-monitoring',
+    icon: Eye,
+    badge: 6,
+    group: 'core',
+  },
   {
     id: 'nav-feeds',
     label: 'Feed Manager',
